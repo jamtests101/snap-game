@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snap!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: Lobby -->
+    <div id="lobby-screen">
+        <h1>Snap!</h1>
+
+        <div id="join-form">
+            <input type="text" id="player-name" placeholder="Your name" maxlength="20" />
+            <input type="text" id="room-code" placeholder="Room code (leave blank to create)" maxlength="10" />
+            <button id="join-btn">Join / Create Room</button>
+        </div>
+
+        <div id="waiting-room" style="display:none;">
+            <h2>Room: <span id="display-room-code"></span></h2>
+            <p>Share this code with other players!</p>
+            <h3>Players in room:</h3>
+            <ul id="player-list"></ul>
+            <p id="waiting-msg">Waiting for at least 2 players...</p>
+            <button id="start-btn" style="display:none;">Start Game</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: Game (empty for now) -->
+    <!-- SCREEN 2: Game -->
+<div id="game-screen" style="display:none;">
+
+    <!-- Opponents area at the top -->
+    <div id="opponents-area"></div>
+
+    <!-- Central pile where flipped cards land -->
+    <div id="central-area">
+        <div id="central-pile">
+            <div class="card-slot" id="slot-left">
+                <div class="card face-down">?</div>
+            </div>
+            <div class="card-slot" id="slot-right">
+                <div class="card face-down">?</div>
+            </div>
+        </div>
+        <button id="snap-btn">SNAP!</button>
+    </div>
+
+    <!-- Your area at the bottom -->
+    <div id="your-area">
+        <div id="your-info">
+            <span id="your-name-display"></span>
+            <span id="your-card-count"></span> cards left
+        </div>
+        <button id="flip-btn">Flip Card</button>
+    </div>
+
+    <!-- Status message -->
+    <div id="status-msg"></div>
+
+</div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

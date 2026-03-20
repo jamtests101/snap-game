@@ -1,0 +1,222 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #1a6b3c;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* --- Lobby --- */
+#lobby-screen {
+    text-align: center;
+}
+
+#lobby-screen h1 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    letter-spacing: 4px;
+}
+
+#join-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+input {
+    padding: 10px 16px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: none;
+    width: 240px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 24px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background: #f0c040;
+    color: #333;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #e0b030;
+}
+
+#waiting-room {
+    text-align: center;
+}
+
+#waiting-room h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+#player-list {
+    list-style: none;
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+#player-list li {
+    padding: 4px 0;
+}
+
+/* --- Game Screen --- */
+#game-screen {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Opponents */
+#opponents-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.opponent-box {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.opponent-box .opp-name {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.opponent-box .opp-count {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Central pile */
+#central-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+#central-pile {
+    display: flex;
+    gap: 20px;
+}
+
+.card-slot {
+    width: 80px;
+    height: 110px;
+}
+
+/* Card styles */
+.card {
+    width: 80px;
+    height: 110px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: bold;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.card.face-down {
+    background: #2255aa;
+    color: transparent;
+}
+
+.card.face-up {
+    background: white;
+    color: #333;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card.face-up.hearts,
+.card.face-up.diamonds {
+    color: #cc0000;
+}
+
+.card.face-up.clubs,
+.card.face-up.spades {
+    color: #111;
+}
+
+/* Snap button */
+#snap-btn {
+    background: #e03030;
+    color: white;
+    font-size: 1.4rem;
+    padding: 14px 40px;
+    border-radius: 50px;
+    letter-spacing: 2px;
+}
+
+#snap-btn:hover {
+    background: #c02020;
+}
+
+/* Your area */
+#your-area {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    padding: 14px 20px;
+}
+
+#your-info {
+    font-size: 1rem;
+}
+
+#your-name-display {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+#flip-btn {
+    background: #40c070;
+    color: white;
+}
+
+#flip-btn:hover {
+    background: #30a060;
+}
+
+#flip-btn:disabled {
+    background: #888;
+    cursor: not-allowed;
+}
+
+/* Status message */
+#status-msg {
+    font-size: 1rem;
+    min-height: 24px;
+    text-align: center;
+    opacity: 0.9;
+}
